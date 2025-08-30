@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  @apply bg-white text-slate-800 scroll-smooth;
+}
+
+.section {
+  @apply py-16 md:py-24;
+}
+.container-lg {
+  @apply max-w-6xl mx-auto px-4;
+}
+
+.btn-primary {
+  @apply inline-flex items-center gap-2 rounded-lg px-5 py-3 text-white font-semibold shadow transition bg-gradient-to-r from-brand to-brand-pink hover:from-brand-light hover:to-brand;
+}
+.btn-outline {
+  @apply inline-flex items-center gap-2 rounded-lg border border-slate-300 px-5 py-3 text-slate-700 transition hover:border-brand hover:text-brand hover:bg-slate-50;
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200 bg-gradient-to-br from-white to-brand-light/10 shadow-sm p-6 hover:shadow-md transition;
+}
+
+.badge {
+  @apply inline-block rounded-full bg-brand-light/20 text-brand text-xs font-medium px-3 py-1;
+}
+
+.footer {
+  @apply text-sm text-slate-500;
+}
