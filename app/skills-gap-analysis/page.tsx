@@ -1,4 +1,5 @@
 "use client"
+import { Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 
 const titles: Record<string, string> = {
@@ -8,7 +9,7 @@ const titles: Record<string, string> = {
   'construction': 'Construction Skills Gap Analysis',
 }
 
-export default function SkillsGapAnalysis() {
+function AnalysisContent() {
   const params = useSearchParams()
   const industry = params.get('industry') ?? 'healthcare'
   const title = titles[industry] ?? 'Skills Gap Analysis'
@@ -25,11 +26,21 @@ export default function SkillsGapAnalysis() {
   }
 
   return (
+    <>
+      <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
+      <p className="mt-2 text-slate-600">This page will generate or serve a tailored PDF for the selected industry.</p>
+      <button onClick={download} className="mt-6 btn-primary">Download PDF</button>
+    </>
+  )
+}
+
+export default function SkillsGapAnalysis() {
+  return (
     <main className="section">
       <div className="container-lg">
-        <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
-        <p className="mt-2 text-slate-600">This page will generate or serve a tailored PDF for the selected industry.</p>
-        <button onClick={download} className="mt-6 btn-primary">Download PDF</button>
+        <Suspense fallback={<div className="text-slate-600">Loading…</div>}>
+          <AnalysisContent />
+        </Suspense>
       </div>
     </main>
   )
